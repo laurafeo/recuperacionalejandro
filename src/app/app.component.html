@@ -1,0 +1,37 @@
+<h1>Gestor de Tareas</h1>
+
+<app-task-form
+(taskCreated)="addTask($event)">
+</app-task-form>
+
+<h3>Filtros</h3>
+
+<button (click)="filter='all'">Todas</button>
+<button (click)="filter='completed'">Completadas</button>
+<button (click)="filter='pending'">Pendientes</button>
+
+<br><br>
+
+<h3>Ordenar</h3>
+
+<button (click)="sortByPriority()">
+Ordenar por prioridad
+</button>
+
+<button (click)="sortByStatus()">
+Completadas primero
+</button>
+
+<br><br>
+
+<p>Total: {{total}}</p>
+<p>Completadas: {{completed}}</p>
+<p>Pendientes: {{pending}}</p>
+
+<hr>
+
+<app-task-list
+[tasks]="filteredTasks"
+(deleteTask)="deleteTask($event)"
+(completeTask)="completeTask($event)">
+</app-task-list>

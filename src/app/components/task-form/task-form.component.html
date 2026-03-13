@@ -1,0 +1,29 @@
+<h2>Nueva Tarea</h2>
+
+<input
+[(ngModel)]="title"
+placeholder="Título"
+>
+
+<br><br>
+
+<textarea
+[(ngModel)]="description"
+placeholder="Descripción"
+></textarea>
+
+<br><br>
+
+<select [(ngModel)]="priority">
+<option>Alta</option>
+<option>Media</option>
+<option>Baja</option>
+</select>
+
+<br><br>
+
+<button (click)="addTask()">
+Agregar Tarea
+</button>
+
+<hr>

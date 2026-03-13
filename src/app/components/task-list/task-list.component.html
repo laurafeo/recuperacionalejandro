@@ -1,0 +1,29 @@
+<div *ngFor="let task of tasks">
+
+<h3>{{task.title}}</h3>
+
+<p>{{task.description}}</p>
+
+<p>
+Prioridad:
+<span [style.color]="
+task.priority === 'Alta' ? 'red' :
+task.priority === 'Media' ? 'orange' :
+'green'">
+{{task.priority}}
+</span>
+</p>
+
+<p *ngIf="task.completed">✔ Completada</p>
+
+<button (click)="completeTask.emit(task.id)">
+✔
+</button>
+
+<button (click)="deleteTask.emit(task.id)">
+❌
+</button>
+
+<hr>
+
+</div>
